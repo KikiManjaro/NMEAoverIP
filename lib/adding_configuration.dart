@@ -60,7 +60,8 @@ class AddingConfigurationState extends State<AddingConfiguration> {
                       ],
                       onChanged: (NetworkType? value) {
                         setState(() {
-                          dropdownValue = value!;
+                          if (value == null) return;
+                          dropdownValue = value;
                           if (dropdownValue == NetworkType.MULTICAST) {
                             ipController.text =
                                 IP.subnet != null ? '${IP.subnet}.255' : '';

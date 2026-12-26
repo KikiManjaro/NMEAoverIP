@@ -1,3 +1,5 @@
+import 'dart:async';
+
 // import 'package:background_mode_new/background_mode_new.dart';
 import 'package:flutter/material.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
@@ -13,9 +15,11 @@ void main() => runApp(MaterialApp(
     debugShowCheckedModeBanner: false,
     builder: (context, child) {
       // BackgroundMode.start();
-      IP.init();
-      IP.discoverNetworkBackground();
-      NMEA.initNmeaReading();
+      // Fire-and-forget async init — NMEA/IP streams self-update via setState.
+      // We intentionally do not await here because MaterialApp.builder is sync.
+      unawaited(IP.init());
+      unawaited(IP.discoverNetworkBackground());
+      unawaited(NMEA.initNmeaReading());
       Serial().changeColor("0xFF2196F3");
       return Directionality(textDirection: TextDirection.ltr, child: child!);
     },

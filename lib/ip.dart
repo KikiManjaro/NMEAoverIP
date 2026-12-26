@@ -22,16 +22,15 @@ class IP {
     // IPConf(NetworkType.UDP, "192.168.0.33", 30304)
   ];
 
-  static init() async {
-    initPref();
-    initSocket();
+  static Future<void> init() async {
+    await Future.wait([initPref(), initSocket()]);
   }
 
-  static initSocket() async {
+  static Future<void> initSocket() async {
     sender = await UDP.bind(Endpoint.any(port: const Port(33333)));
   }
 
-  static initPref() async {
+  static Future<void> initPref() async {
     prefs = await SharedPreferences.getInstance();
     final String? confs = prefs.getString('confList');
     if (confs != null) {
