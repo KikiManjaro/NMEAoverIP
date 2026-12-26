@@ -1,6 +1,5 @@
-import 'package:flutter/foundation.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:latlng/latlng.dart';
@@ -68,12 +67,7 @@ class CustomMapState extends State<CustomMap> {
       setState(() {});
     } else {
       final now = details.focalPoint;
-      final start = _dragStart;
-      if (start == null) {
-        _dragStart = now;
-        return;
-      }
-      final diff = now - start;
+      final diff = now - _dragStart!;
       _dragStart = now;
       controller.drag(diff.dx, diff.dy);
       setState(() {});
@@ -127,7 +121,16 @@ class CustomMapState extends State<CustomMap> {
             onDoubleTap: _onDoubleTap,
             onScaleStart: _onScaleStart,
             onScaleUpdate: _onScaleUpdate,
-            onTapUp: (details) {},
+            onTapUp: (details) {
+              final location =
+                  transformer.fromXYCoordsToLatLng(details.localPosition);
+
+              final clicked = transformer.fromLatLngToXYCoords(location);
+
+              debugPrint('${location.longitude}, ${location.latitude}');
+              debugPrint('${clicked.dx}, ${clicked.dy}');
+              debugPrint('${details.localPosition.dx}, ${details.localPosition.dy}');
+            },
             child: Listener(
               behavior: HitTestBehavior.opaque,
               onPointerSignal: (event) {
